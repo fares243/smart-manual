@@ -1,0 +1,26 @@
+node_modules/
+dist/
+build/
+
+# runtime data
+backend/db.json
+backend/db.json.bak
+backend/db.backup.json
+backend/uploads/*
+!backend/uploads/.gitkeep
+
+# secrets
+.env
+.env.local
+.env.*.local
+
+# logs
+*.log
+
+# os / editor
+.DS_Store
+.vscode/
+.idea/
+
+# backend secrets (explicit)
+backend/.env

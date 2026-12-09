@@ -1,0 +1,420 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ==========================================================================
+   DESIGN TOKENS — SPEC §2 (exact values)
+   ========================================================================== */
+:root {
+  /* Light theme (default) */
+  --bg: #F5F7FA;
+  --surface: #FFFFFF;
+  --surface-2: #EEF2F7;
+  --ink: #0B1220;
+  --muted: #5A6B80;
+  --line: #E1E7EF;
+  --brand: #0E9F6E;
+  --brand-strong: #087A54;
+  --brand-soft: #E7F8F1;
+  --danger: #DC2626;
+  --warn: #D97706;
+  --info: #2563EB;
+
+  --radius-card: 14px;
+  --radius-input: 10px;
+  --radius-pill: 999px;
+
+  --shadow-soft: 0 2px 8px -2px rgba(11, 18, 32, 0.08), 0 1px 3px -1px rgba(11, 18, 32, 0.06);
+  --shadow-card: 0 4px 16px -4px rgba(11, 18, 32, 0.1), 0 2px 6px -2px rgba(11, 18, 32, 0.06);
+  --shadow-hover: 0 8px 24px -6px rgba(11, 18, 32, 0.12), 0 4px 12px -4px rgba(11, 18, 32, 0.08);
+
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+}
+
+/* Explicit light scope (used by printable documents like the certificate) */
+[data-theme="light"] {
+  --bg: #F5F7FA;
+  --surface: #FFFFFF;
+  --surface-2: #EEF2F7;
+  --ink: #0B1220;
+  --muted: #5A6B80;
+  --line: #E1E7EF;
+  --brand: #0E9F6E;
+  --brand-strong: #087A54;
+  --brand-soft: #E7F8F1;
+  --danger: #DC2626;
+  --warn: #D97706;
+  --info: #2563EB;
+}
+
+/* Dark theme */
+[data-theme="dark"] {
+  --bg: #070B12;
+  --surface: #0E1520;
+  --surface-2: #151E2B;
+  --ink: #E9EFF8;
+  --muted: #8EA0B7;
+  --line: #1E2A3A;
+  --brand: #34D399;
+  --brand-strong: #10B981;
+  --brand-soft: rgba(52, 211, 153, 0.12);
+  --danger: #F87171;
+  --warn: #FBBF24;
+  --info: #60A5FA;
+
+  --shadow-soft: 0 2px 8px -2px rgba(0, 0, 0, 0.3), 0 1px 3px -1px rgba(0, 0, 0, 0.2);
+  --shadow-card: 0 4px 16px -4px rgba(0, 0, 0, 0.4), 0 2px 6px -2px rgba(0, 0, 0, 0.25);
+  --shadow-hover: 0 8px 24px -6px rgba(0, 0, 0, 0.45), 0 4px 12px -4px rgba(0, 0, 0, 0.3);
+}
+
+/* ==========================================================================
+   BASE RESETS
+   ========================================================================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--ink);
+  background-color: var(--bg);
+  min-height: 100vh;
+  transition: background-color 200ms ease, color 200ms ease;
+}
+
+/* Focus rings — accessible, token-driven */
+:focus-visible {
+  outline: none;
+  ring: 2px solid var(--brand);
+  ring-offset: 2px;
+  ring-offset-color: var(--bg);
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--surface-2);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--line);
+  border-radius: 999px;
+  border: 2px solid var(--surface-2);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--muted);
+}
+::-webkit-scrollbar-corner {
+  background: var(--surface-2);
+}
+
+/* Firefox */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--line) var(--surface-2);
+}
+
+/* Selection */
+::selection {
+  background: var(--brand-soft);
+  color: var(--ink);
+}
+
+/* ==========================================================================
+   TYPOGRAPHY — Reading optimized (.prose-manual)
+   ========================================================================== */
+.prose-manual {
+  color: var(--ink);
+  max-width: 72ch;
+  font-size: 15px;
+  line-height: 1.75;
+}
+
+.prose-manual h1,
+.prose-manual h2,
+.prose-manual h3,
+.prose-manual h4 {
+  color: var(--ink);
+  font-weight: 700;
+  line-height: 1.25;
+  margin-top: 1.5em;
+  margin-bottom: 0.5em;
+}
+
+.prose-manual h1 {
+  font-size: clamp(30px, 4vw, 40px);
+  letter-spacing: -0.02em;
+}
+
+.prose-manual h2 {
+  font-size: clamp(22px, 3vw, 26px);
+  letter-spacing: -0.01em;
+}
+
+.prose-manual h3 {
+  font-size: 1.125rem;
+}
+
+.prose-manual p {
+  margin-top: 1em;
+  margin-bottom: 1em;
+}
+
+.prose-manual a {
+  color: var(--brand);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  transition: color 150ms ease;
+}
+.prose-manual a:hover {
+  color: var(--brand-strong);
+}
+
+.prose-manual ul,
+.prose-manual ol {
+  margin-top: 1em;
+  margin-bottom: 1em;
+  padding-left: 1.5rem;
+}
+.prose-manual li {
+  margin: 0.375em 0;
+}
+
+.prose-manual code {
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+  background: var(--surface-2);
+  padding: 0.125em 0.375em;
+  border-radius: 4px;
+}
+
+.prose-manual pre {
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  padding: 1rem 1.25rem;
+  overflow-x: auto;
+  margin: 1.5em 0;
+}
+.prose-manual pre code {
+  background: transparent;
+  padding: 0;
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+
+.prose-manual blockquote {
+  border-left: 3px solid var(--brand);
+  padding-left: 1rem;
+  margin: 1.5em 0;
+  color: var(--muted);
+  font-style: italic;
+}
+
+.prose-manual table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.5em 0;
+  font-size: 0.9rem;
+}
+.prose-manual th,
+.prose-manual td {
+  border: 1px solid var(--line);
+  padding: 0.625rem 0.875rem;
+  text-align: left;
+}
+.prose-manual th {
+  background: var(--surface-2);
+  font-weight: 600;
+}
+
+.prose-manual img {
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--radius-card);
+  margin: 1.5em 0;
+}
+
+.prose-manual hr {
+  border: none;
+  border-top: 1px solid var(--line);
+  margin: 2em 0;
+}
+
+/* ==========================================================================
+   ANIMATIONS / KEYFRAMES
+   ========================================================================== */
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes pulse-soft {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.6;
+  }
+}
+
+/* Utility classes for animations */
+.animate-fade-up {
+  animation: fade-up 400ms ease-out forwards;
+}
+
+.animate-shimmer {
+  background: linear-gradient(
+    90deg,
+    var(--surface-2) 25%,
+    var(--brand-soft) 50%,
+    var(--surface-2) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s ease-in-out infinite;
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+.animate-pulse-soft {
+  animation: pulse-soft 2s ease-in-out infinite;
+}
+
+/* Stagger delays for fade-up */
+.stagger-1 { animation-delay: 50ms; }
+.stagger-2 { animation-delay: 100ms; }
+.stagger-3 { animation-delay: 150ms; }
+.stagger-4 { animation-delay: 200ms; }
+.stagger-5 { animation-delay: 250ms; }
+.stagger-6 { animation-delay: 300ms; }
+
+/* ==========================================================================
+   SKELETON / LOADING
+   ========================================================================== */
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--surface-2) 25%,
+    var(--brand-soft) 50%,
+    var(--surface-2) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s ease-in-out infinite;
+  border-radius: var(--radius-input);
+}
+
+.skeleton-text {
+  height: 1rem;
+  border-radius: 4px;
+}
+.skeleton-title {
+  height: 1.5rem;
+  width: 60%;
+  border-radius: 4px;
+}
+.skeleton-card {
+  border-radius: var(--radius-card);
+}
+.skeleton-avatar {
+  border-radius: 999px;
+}
+.skeleton-circle {
+  border-radius: 999px;
+}
+
+/* ==========================================================================
+   UTILITIES
+   ========================================================================== */
+.text-balance {
+  text-wrap: balance;
+}
+
+.text-pretty {
+  text-wrap: pretty;
+}
+
+.container-narrow {
+  max-width: 1240px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+}
+
+/* Reduced motion respect */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Print styles for certificates */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+  body {
+    background: white !important;
+    color: black !important;
+  }
+  [data-theme="dark"] {
+    --bg: white !important;
+    --surface: white !important;
+    --ink: black !important;
+  }
+}
